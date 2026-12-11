@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: stylegraph
+    static_configs:
+      # gateway:8000        -> gateway running as a compose container
+      # host.docker.internal:8000 -> gateway running with uvicorn on the host
+      - targets: ["gateway:8000", "host.docker.internal:8000"]
